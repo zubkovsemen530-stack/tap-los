@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>🫎 Tap Лось</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+
+<body style="text-align:center; font-family:sans-serif; background:#111; color:white;">
+
+<h1>🫎 Tap Лось</h1>
+<h2 id="clicks">Клики: 0</h2>
+
+<button onclick="tap()" style="font-size:30px; padding:20px; border-radius:10px;">
+    ТАП!
+</button>
+
+<script>
+    let clicks = 0;
+
+    function tap() {
+        clicks++;
+        document.getElementById("clicks").innerText = "Клики: " + clicks;
+
+        // отправка данных в бота (важно!)
+        Telegram.WebApp.sendData(JSON.stringify({clicks: clicks}));
+    }
+
+    Telegram.WebApp.ready();
+</script>
+
+</body>
+</html>
